@@ -1,0 +1,8 @@
+{
+  "name": "Sheet Metal Bend Calculator",
+  "description": "Precision sheet metal calculator.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

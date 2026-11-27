@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect x="8" y="8" width="496" height="496" rx="108" fill="#1573bd" stroke="#0d5894" stroke-width="16" />
+  <g stroke="#2c84cb" stroke-width="2" opacity="0.65">
+    <line x1="64" y1="24" x2="64" y2="488" />
+    <line x1="128" y1="24" x2="128" y2="488" />
+    <line x1="192" y1="24" x2="192" y2="488" />
+    <line x1="256" y1="24" x2="256" y2="488" />
+    <line x1="320" y1="24" x2="320" y2="488" />
+    <line x1="384" y1="24" x2="384" y2="488" />
+    <line x1="448" y1="24" x2="448" y2="488" />
+    <line x1="24" y1="64" x2="488" y2="64" />
+    <line x1="24" y1="128" x2="488" y2="128" />
+    <line x1="24" y1="192" x2="488" y2="192" />
+    <line x1="24" y1="256" x2="488" y2="256" />
+    <line x1="24" y1="320" x2="488" y2="320" />
+    <line x1="24" y1="384" x2="488" y2="384" />
+    <line x1="24" y1="448" x2="488" y2="448" />
+  </g>
+  <rect x="24" y="24" width="464" height="464" rx="94" fill="none" stroke="#368cd1" stroke-width="3" opacity="0.7" />
+  <!-- Bent sheet metal L-angle -->
+  <path
+    d="M 118 110 C 118 104 123 100 129 100 L 146 100 C 152 100 156 104 156 110 L 156 320 A 38 38 0 0 0 194 358 L 392 358 C 398 358 402 362 402 368 L 402 386 C 402 392 398 396 392 396 L 194 396 A 76 76 0 0 1 118 320 Z"
+    fill="#ffffff"
+  />
+  <!-- Extension & dimension lines (white) -->
+  <g stroke="#ffffff" stroke-width="5" stroke-linecap="round" fill="none">
+    <line x1="64" y1="100" x2="108" y2="100" />
+    <line x1="64" y1="396" x2="148" y2="396" />
+    <line x1="118" y1="352" x2="118" y2="452" />
+    <line x1="402" y1="404" x2="402" y2="452" />
+    <line x1="78" y1="114" x2="78" y2="382" />
+    <line x1="132" y1="438" x2="388" y2="438" />
+    <!-- Angle arc & radius arrow -->
+    <path d="M 170 176 A 178 178 0 0 1 334 342" stroke-width="6" />
+    <line x1="298" y1="214" x2="188" y2="324" stroke-width="6" />
+  </g>
+  <!-- Arrowheads -->
+  <g fill="#ffffff">
+    <polygon points="78,100 70,122 86,122" />
+    <polygon points="78,396 70,374 86,374" />
+    <polygon points="118,438 140,430 140,446" />
+    <polygon points="402,438 380,430 380,446" />
+    <polygon points="158,176 182,167 180,185" />
+    <polygon points="335,356 324,333 342,334" />
+    <polygon points="178,334 188,311 200,323" />
+  </g>
+</svg>
