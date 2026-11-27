@@ -107,11 +107,67 @@ function loadSavedState(): SavedState {
   }
 }
 
+interface NavHistoryState {
+  mobileView?: 'menu' | 'detail';
+  activeId?: CalculatorId;
+}
+
+function getInitialNavState(): {
+  activeId: CalculatorId;
+  mobileView: 'menu' | 'detail';
+} {
+  if (typeof window !== 'undefined') {
+    const state = window.history.state as NavHistoryState | null;
+    const isValidId =
+      state?.activeId &&
+      MENU_ITEMS.some((item) => item.id === state.activeId);
+    if (state?.mobileView === 'detail' || state?.mobileView === 'menu') {
+      return {
+        activeId: isValidId ? state.activeId! : 'angle',
+        mobileView: state.mobileView,
+      };
+    }
+  }
+  return { activeId: 'angle', mobileView: 'menu' };
+}
+
 export default function App() {
-  const [activeId, setActiveId] = useState<CalculatorId>('angle');
-  const [mobileView, setMobileView] = useState<'menu' | 'detail'>('menu');
+  const [activeId, setActiveId] = useState<CalculatorId>(
+    () => getInitialNavState().activeId
+  );
+  const [mobileView, setMobileView] = useState<'menu' | 'detail'>(
+    () => getInitialNavState().mobileView
+  );
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [resetVersion, setResetVersion] = useState(0);
+
+  useEffect(() => {
+    const state = window.history.state as NavHistoryState | null;
+    if (!state?.mobileView) {
+      window.history.replaceState(
+        { mobileView: 'menu', activeId } satisfies NavHistoryState,
+        ''
+      );
+    }
+
+    const handlePopState = (event: PopStateEvent) => {
+      const nextState = event.state as NavHistoryState | null;
+      if (
+        nextState?.activeId &&
+        MENU_ITEMS.some((item) => item.id === nextState.activeId)
+      ) {
+        setActiveId(nextState.activeId);
+      }
+      if (nextState?.mobileView === 'detail') {
+        setMobileView('detail');
+      } else {
+        setMobileView('menu');
+      }
+    };
+
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
 
   const [bendParams, setBendParams] = useState<BendParams>(
     () => loadSavedState().bend
@@ -160,6 +216,17 @@ export default function App() {
 
   const handleSelectMenu = (id: CalculatorId) => {
     setActiveId(id);
+    if (window.innerWidth < 768) {
+      const nextState: NavHistoryState = {
+        mobileView: 'detail',
+        activeId: id,
+      };
+      if (mobileView === 'menu') {
+        window.history.pushState(nextState, '');
+      } else {
+        window.history.replaceState(nextState, '');
+      }
+    }
     setMobileView('detail');
   };
 
@@ -207,6 +274,13 @@ export default function App() {
               if (window.innerWidth >= 768) {
                 setSidebarOpen((prev) => !prev);
               } else {
+                const current = window.history.state as NavHistoryState | null;
+                if (current?.mobileView !== 'detail') {
+                  window.history.pushState(
+                    { mobileView: 'detail', activeId } satisfies NavHistoryState,
+                    ''
+                  );
+                }
                 setMobileView('detail');
               }
             }}
@@ -274,7 +348,12 @@ export default function App() {
               type="button"
               onClick={() => {
                 if (window.innerWidth < 768) {
-                  setMobileView('menu');
+                  const current = window.history.state as NavHistoryState | null;
+                  if (current?.mobileView === 'detail') {
+                    window.history.back();
+                  } else {
+                    setMobileView('menu');
+                  }
                 } else {
                   setSidebarOpen((prev) => !prev);
                 }
