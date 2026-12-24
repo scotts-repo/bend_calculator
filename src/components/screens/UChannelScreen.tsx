@@ -49,18 +49,18 @@ export const UChannelScreen: React.FC<UChannelScreenProps> = ({
         onResetToDefault={onResetKFactor}
       />
       <DiagramBox>
-        <img
-          src={assetUrl('assets/aistudio/u_channel_638efd8c.jpg')}
-          alt="U channel profile diagram showing thickness t, bend radius r, angles a1 and a2, and legs 1, 2, and 3"
-          className="w-full max-w-[540px] h-auto object-contain block"
-        />
-      </DiagramBox>
-      <DiagramBox>
-        <img
-          src={assetUrl('assets/aistudio/zee_c931bcfb.jpg')}
-          alt="Zee section profile diagram showing thickness t, bend radius r, angles a1 and a2, and legs 1, 2, and 3"
-          className="w-[77.92%] max-w-[421px] h-auto object-contain block"
-        />
+        <div className="w-full flex flex-col items-center gap-6">
+          <img
+            src={assetUrl('assets/aistudio/u_channel_638efd8c.jpg')}
+            alt="U channel profile diagram showing thickness t, bend radius r, angles a1 and a2, and legs 1, 2, and 3"
+            className="w-full max-w-[540px] h-auto object-contain block"
+          />
+          <img
+            src={assetUrl('assets/aistudio/zee_c931bcfb.jpg')}
+            alt="Zee section profile diagram showing thickness t, bend radius r, angles a1 and a2, and legs 1, 2, and 3"
+            className="w-[77.92%] max-w-[421px] h-auto object-contain block"
+          />
+        </div>
       </DiagramBox>
 
       <div>
