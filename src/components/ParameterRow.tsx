@@ -164,7 +164,7 @@ export const DiagramBox: React.FC<{
   className?: string;
 }> = ({ children, className = '' }) => (
   <div className={`bg-[#e2e2e2] p-3 border-b border-[#d4d4d4] ${className}`}>
-    <div className="bg-white border border-[#d6d6d6] px-3 py-3 flex items-center justify-center">
+    <div className="bg-[#f6f9fd] border border-[#d6d6d6] px-3 py-3 flex items-center justify-center [&_img]:mix-blend-multiply">
       {children}
     </div>
   </div>
