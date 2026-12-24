@@ -59,7 +59,7 @@ export const UChannelScreen: React.FC<UChannelScreenProps> = ({
         <img
           src={assetUrl('assets/aistudio/zee_c931bcfb.jpg')}
           alt="Zee section profile diagram showing thickness t, bend radius r, angles a1 and a2, and legs 1, 2, and 3"
-          className="w-full max-w-[440px] h-auto object-contain block"
+          className="w-[77.92%] max-w-[421px] h-auto object-contain block"
         />
       </DiagramBox>
 
