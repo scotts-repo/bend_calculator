@@ -138,6 +138,10 @@ export default function App() {
   const [mobileView, setMobileView] = useState<'menu' | 'detail'>(
     () => getInitialNavState().mobileView
   );
+  const [lastPickedId, setLastPickedId] = useState<CalculatorId | null>(() => {
+    const initial = getInitialNavState();
+    return initial.mobileView === 'detail' ? initial.activeId : null;
+  });
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [resetVersion, setResetVersion] = useState(0);
 
@@ -145,20 +149,21 @@ export default function App() {
     const state = window.history.state as NavHistoryState | null;
     if (!state?.mobileView) {
       window.history.replaceState(
-        { mobileView: 'menu', activeId } satisfies NavHistoryState,
+        { mobileView: 'menu' } satisfies NavHistoryState,
         ''
       );
     }
 
     const handlePopState = (event: PopStateEvent) => {
       const nextState = event.state as NavHistoryState | null;
-      if (
-        nextState?.activeId &&
-        MENU_ITEMS.some((item) => item.id === nextState.activeId)
-      ) {
-        setActiveId(nextState.activeId);
-      }
       if (nextState?.mobileView === 'detail') {
+        if (
+          nextState.activeId &&
+          MENU_ITEMS.some((item) => item.id === nextState.activeId)
+        ) {
+          setActiveId(nextState.activeId);
+          setLastPickedId(nextState.activeId);
+        }
         setMobileView('detail');
       } else {
         setMobileView('menu');
@@ -216,6 +221,7 @@ export default function App() {
 
   const handleSelectMenu = (id: CalculatorId) => {
     setActiveId(id);
+    setLastPickedId(id);
     if (window.innerWidth < 768) {
       const nextState: NavHistoryState = {
         mobileView: 'detail',
@@ -307,16 +313,21 @@ export default function App() {
         {/* Menu List Items */}
         <nav aria-label="Calculator menu" className="flex-1 bg-[#e2e2e2]">
           {MENU_ITEMS.map((item) => {
-            const isActive = item.id === activeId;
+            const isDesktopActive = item.id === activeId;
+            const isMobileActive = item.id === lastPickedId;
             return (
               <button
                 key={item.id}
                 type="button"
                 onClick={() => handleSelectMenu(item.id)}
                 className={`w-full flex items-center justify-between min-h-[54px] px-4 text-left border-b border-[#d4d4d4] transition-colors cursor-pointer ${
-                  isActive
-                    ? 'bg-[#ffffff] md:bg-[#eaf2fb] text-[#111111] font-medium'
+                  isMobileActive
+                    ? 'bg-[#ffffff] text-[#111111] font-medium'
                     : 'bg-[#f5f5f5] hover:bg-[#eeeeee] text-[#222222] font-normal'
+                } ${
+                  isDesktopActive
+                    ? 'md:bg-[#eaf2fb] md:hover:bg-[#eaf2fb] md:text-[#111111] md:font-medium'
+                    : 'md:bg-[#f5f5f5] md:hover:bg-[#eeeeee] md:text-[#222222] md:font-normal'
                 }`}
               >
                 <span className="text-[16px] pr-3 leading-snug">
@@ -324,7 +335,9 @@ export default function App() {
                 </span>
                 <ChevronRight
                   className={`w-5 h-5 shrink-0 ${
-                    isActive ? 'text-[#0a74d4]' : 'text-[#b5b5b5]'
+                    isMobileActive ? 'text-[#0a74d4]' : 'text-[#b5b5b5]'
+                  } ${
+                    isDesktopActive ? 'md:text-[#0a74d4]' : 'md:text-[#b5b5b5]'
                   }`}
                 />
               </button>
