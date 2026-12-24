@@ -49,7 +49,7 @@ export const UChannelScreen: React.FC<UChannelScreenProps> = ({
         onResetToDefault={onResetKFactor}
       />
       <DiagramBox>
-        <div className="w-full flex flex-col items-center gap-6">
+        <div className="w-full flex flex-col items-center gap-3">
           <img
             src={assetUrl('assets/aistudio/u_channel_638efd8c.jpg')}
             alt="U channel profile diagram showing thickness t, bend radius r, angles a1 and a2, and legs 1, 2, and 3"
